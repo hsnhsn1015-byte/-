@@ -1,0 +1,8 @@
+{
+  "name": "Obstetrics Lecture: Symptoms & Signs and Physiological Changes in Pregnancy",
+  "description": "Interactive offline medical study guide covering Symptoms and signs of pregnancy and Physiological changes during pregnancy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

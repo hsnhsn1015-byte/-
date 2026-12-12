@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f6f8fa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --bg-subtle: #e8eef5;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border-hairline: #dde4ee;
+  --border-strong: #cbd5e1;
+
+  --accent: #0f766e;
+  --accent-hover: #0d625c;
+  --accent-soft: #e6f4f1;
+  --accent-text: #0f766e;
+
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-text: #b91c1c;
+  --danger-solid: #dc2626;
+
+  --caution-bg: #fffbeb;
+  --caution-border: #fde68a;
+  --caution-text: #b45309;
+  --caution-solid: #d97706;
+
+  --safe-bg: #ecfdf5;
+  --safe-border: #a7f3d0;
+  --safe-text: #047857;
+  --safe-solid: #059669;
+
+  --svg-bg: #f8fafc;
+  --svg-card: #ffffff;
+  --svg-stroke: #cbd5e1;
+  --svg-text: #0f172a;
+  --svg-muted: #475569;
+  --svg-organ-uterus: #f4b8c1;
+  --svg-organ-uterus-stroke: #be4d64;
+  --svg-organ-bladder: #bae6fd;
+  --svg-organ-bladder-stroke: #0284c7;
+  --svg-organ-vessel-red: #ef4444;
+  --svg-organ-vessel-blue: #3b82f6;
+  --svg-skin: #f5d0b5;
+  --svg-skin-stroke: #c08c69;
+
+  --font-display: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, monospace;
+}
+
+.dark {
+  --bg-canvas: #16191f;
+  --bg-surface: #1e232b;
+  --bg-elevated: #262c36;
+  --bg-subtle: #2e3542;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-hairline: #2d3543;
+  --border-strong: #3d4758;
+
+  --accent: #2dd4bf;
+  --accent-hover: #14b8a6;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --accent-text: #5eead4;
+
+  --danger-bg: rgba(220, 38, 38, 0.14);
+  --danger-border: rgba(248, 113, 113, 0.35);
+  --danger-text: #fca5a5;
+  --danger-solid: #ef4444;
+
+  --caution-bg: rgba(217, 119, 6, 0.14);
+  --caution-border: rgba(251, 191, 36, 0.35);
+  --caution-text: #fcd34d;
+  --caution-solid: #f59e0b;
+
+  --safe-bg: rgba(5, 150, 105, 0.14);
+  --safe-border: rgba(52, 211, 153, 0.35);
+  --safe-text: #6ee7b7;
+  --safe-solid: #10b981;
+
+  --svg-bg: #181d25;
+  --svg-card: #222833;
+  --svg-stroke: #3b4557;
+  --svg-text: #f1f5f9;
+  --svg-muted: #94a3b8;
+  --svg-organ-uterus: #7f394a;
+  --svg-organ-uterus-stroke: #fb7185;
+  --svg-organ-bladder: #1e4b6e;
+  --svg-organ-bladder-stroke: #38bdf8;
+  --svg-organ-vessel-red: #f87171;
+  --svg-organ-vessel-blue: #60a5fa;
+  --svg-skin: #8c664e;
+  --svg-skin-stroke: #c79a7e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  transition: background-color 200ms ease, color 200ms ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body {
+  letter-spacing: 0.008em;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth theme transition on key surface containers */
+.theme-surface {
+  background-color: var(--bg-surface);
+  border-color: var(--border-hairline);
+  color: var(--text-primary);
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.theme-elevated {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-hairline);
+  color: var(--text-primary);
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+/* Pulse animation for physiological flow arrows/dots inside interactive diagrams */
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-flow {
+  stroke-dasharray: 6 6;
+  animation: flowDash 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flow {
+    animation: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Perspective for flip cards */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
